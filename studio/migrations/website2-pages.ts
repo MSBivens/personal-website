@@ -6,6 +6,10 @@
  * Dry run:  npx sanity exec migrations/website2-pages.ts --with-user-token -- --dataset development
  * Apply:    npx sanity exec migrations/website2-pages.ts --with-user-token -- --dataset development --apply
  *
+ * On production, run it in two steps: add `--step pages` before the site code is live (the
+ * old site ignores Pages), and `--step shortcuts` after (the old site can't follow a link to
+ * a Page, so the repointed icons would vanish from its desktop).
+ *
  * Safe to re-run: it only creates Pages that don't exist yet, and only repoints a Shortcut
  * that still has the address website1-menu-desktop.ts gave it.
  */
@@ -16,6 +20,8 @@ const args = process.argv.slice(2)
 const apply = args.includes('--apply')
 const flag = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined)
 const dataset = flag('--dataset')
+const step = flag('--step') // 'pages', 'shortcuts' or both when left out
+if (step && step !== 'pages' && step !== 'shortcuts') throw new Error('--step is "pages" or "shortcuts".')
 const client = getCliClient({apiVersion: API_VERSION}).withConfig({
   perspective: 'raw',
   ...(dataset ? {dataset} : {}),
@@ -220,7 +226,7 @@ async function main() {
 
   const tx = client.transaction()
   let changes = 0
-  for (const page of PAGES) {
+  for (const page of step === 'shortcuts' ? [] : PAGES) {
     if (has(page._id)) {
       console.log(`= exists   page "${page.title}" (/${page.slug.current})`)
       continue
@@ -229,7 +235,12 @@ async function main() {
     tx.createIfNotExists(page)
     changes++
   }
-  for (const {shortcut, oldPath, page} of REPOINT) {
+  for (const {shortcut, oldPath, page} of step === 'pages' ? [] : REPOINT) {
+    // Run together, the step above creates the page in the same transaction.
+    if (step === 'shortcuts' && !has(page)) {
+      console.log(`= skip     ${shortcut} (page ${page} doesn't exist yet; run --step pages first)`)
+      continue
+    }
     const doc = docs.find((d) => d._id === shortcut)
     if (!doc || doc.link?.kind !== 'path' || doc.link.path !== oldPath) {
       console.log(`= skip     ${shortcut} (missing or already changed)`)
