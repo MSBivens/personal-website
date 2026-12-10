@@ -88,7 +88,7 @@ const stories = {
       files: [
         {
           _key: randomKey(),
-          _type: 'file',
+          _type: 'folderFile',
           name: 'LanuellaAndLanuer.doc',
           icon: icon('FileText'),
           locked: false,
@@ -99,7 +99,7 @@ const stories = {
         },
         {
           _key: randomKey(),
-          _type: 'file',
+          _type: 'folderFile',
           name: 'Locked_Archive.doc',
           icon: icon('Lock'),
           locked: true,

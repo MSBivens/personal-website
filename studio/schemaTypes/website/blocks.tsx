@@ -236,7 +236,7 @@ export const fileGridBlock = defineType({
       description: 'Left to right. Right-clicking a file shows its Properties.',
       of: [
         defineArrayMember({
-          name: 'file',
+          name: 'folderFile',
           title: 'File',
           type: 'object',
           fieldsets: [{name: 'properties', title: 'Properties (shown on right-click)', options: {collapsible: true}}],
