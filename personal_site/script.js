@@ -64,42 +64,11 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* =========================================
-   EXPLORER & DECRYPTION LOGIC
+   DECRYPTION LOGIC
+   Locked files in a File grid (site/blocks.js) call attemptDecrypt(). The key lives here,
+   not in Sanity, whose data anyone can read. File Properties come from Sanity too.
    ========================================= */
 const SECRET_KEY = "onsyn";
-
-const fileMetadata = {
-  Lanuella: {
-    name: "Lanuella_and_Lanuer.doc",
-    icon: "/icons/win95/FileText-32.png",
-    type: "Microsoft WordPad Document",
-    size: "4.2 KB (4,302 bytes)",
-    date: "Tuesday, October 24, 1995",
-    note: "",
-  },
-  Locked: {
-    name: "Locked_Archive.doc",
-    icon: "/icons/win95/Lock-32.png",
-    type: "Encrypted System File",
-    size: "??? KB",
-    date: "UNKNOWN",
-    note: "ATTENTION: Requires resonance key to decrypt.",
-  },
-};
-
-function openProps(key, e) {
-  if (e) e.preventDefault();
-  const data = fileMetadata[key];
-  if (!data) return;
-
-  document.getElementById("prop-filename").innerText = data.name;
-  document.getElementById("prop-icon").src = data.icon;
-  document.getElementById("prop-type").innerText = data.type;
-  document.getElementById("prop-size").innerText = data.size;
-  document.getElementById("prop-date").innerText = data.date;
-  document.getElementById("prop-note").innerText = data.note;
-  openModal("prop-modal");
-}
 
 function attemptDecrypt() {
   const input = document.getElementById("decrypt-input");

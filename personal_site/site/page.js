@@ -6,7 +6,7 @@ import { ICON, LINK, TEST_DATA, sanityQuery } from "./sanity.js";
 import { iconImg, linkTarget } from "./icons.js";
 
 const QUERY = `*[_type == "page" && slug.current == $slug][0]{
-  title, windowStyle, windowTitle, description,
+  title, windowStyle, windowTitle, folderPath, description,
   "icon": icon${ICON},
   "closeLink": closeLink${LINK},
   "content": content[]${BLOCKS}
@@ -18,6 +18,7 @@ const WINDOW_STYLES = {
   notepad: { program: "Notepad", icon: "Notepad", menu: ["File", "Edit", "Search", "Help"] },
   wordpad: { program: "WordPad", icon: "Wordpad", menu: ["File", "Edit", "View", "Insert", "Format", "Help"] },
   program: { icon: "Globe" },
+  explorer: { icon: "FolderOpen" },
   dialog: { icon: "InfoBubble" },
 };
 
@@ -69,7 +70,10 @@ function programPanes(content) {
 function renderWindow(page) {
   const style = WINDOW_STYLES[page.windowStyle] ?? WINDOW_STYLES.notepad;
   const icon = page.icon?.preset || page.icon?.upload ? page.icon : { preset: style.icon };
-  const title = page.windowTitle || (style.program ? `${page.title} - ${style.program}` : page.title);
+  const explorer = page.windowStyle === "explorer";
+  const title =
+    page.windowTitle ||
+    (style.program ? `${page.title} - ${style.program}` : explorer && page.folderPath ? `Exploring - ${page.folderPath}` : page.title);
   const closeHref = linkTarget(page.closeLink)?.href ?? "/";
 
   document.title = title;
@@ -87,6 +91,15 @@ function renderWindow(page) {
       "prop-window dialog-window",
       titleBar({ title, closeHref, closeOnly: true }),
       el("div", "prop-body dialog-body", iconImg(icon, 32, "dialog-icon"), el("div", "dialog-content", ...blocks(page.content))),
+    );
+  }
+  if (explorer) {
+    return el(
+      "div",
+      "explorer-window",
+      titleBar({ title, icon, closeHref, gradient: true, closeOnly: true }),
+      el("div", "address-bar", el("span", "", "Address"), el("div", "address-input", page.folderPath ?? "")),
+      el("div", "view-pane explorer-pane", ...blocks(page.content)),
     );
   }
   if (page.windowStyle === "program") {
