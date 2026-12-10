@@ -60,6 +60,36 @@ html {
   image-rendering: pixelated;
 }
 
+/* The icon plus, for shortcuts, Win95's arrow overlay (a full-size image, arrow in its corner) */
+.icon-frame {
+  position: relative;
+  display: block;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto 5px;
+}
+
+.icon .icon-frame img {
+  margin: 0;
+}
+
+.icon .icon-arrow {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.desktop-error {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: white;
+  font-size: 13px;
+  text-shadow: 1px 1px 1px #000;
+}
+
 /* =========================================
    TASKBAR & START BUTTON (Exact index.html Style)
    ========================================= */
@@ -262,6 +292,17 @@ html {
 .start-item:hover {
   background: var(--win-blue);
   color: #fff;
+}
+
+.start-item-icon {
+  vertical-align: -3px;
+  margin-right: 6px;
+  image-rendering: pixelated;
+}
+
+.start-separator {
+  width: 100%;
+  margin: 0;
 }
 
 /* =========================================

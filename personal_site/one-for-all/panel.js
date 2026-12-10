@@ -3,7 +3,7 @@
 // Links in it fly to the other record and show it here; Back and Forward step through what
 // you've opened, like a browser.
 import { map, isLocating } from "./view.js";
-import { ICON_BASE, sanityIcon } from "./icons.js";
+import { sanityIcon } from "./icons.js";
 import { isNew, pinsById, placesById } from "./state.js";
 import { TYPE } from "./data.js";
 import { isDimmed, reveal, setSelected } from "./markers.js";
@@ -360,7 +360,7 @@ export function showError(message) {
   showRecord({
     pin: { name: "Error", description: [message] },
     type: { title: "Map data could not be loaded" },
-    icon: { src: ICON_BASE + "msg_error-0.png", pixelated: true },
+    icon: { src: "/icons/win95/Forbidden-32.png", pixelated: true },
     place: null,
     reports: [],
     links: [],

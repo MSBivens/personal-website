@@ -7,13 +7,14 @@
 
     <link rel="stylesheet" href="/style.css" />
     <script src="/script.js" defer></script>
+    <script type="module" src="/site/chrome.js"></script>
   </head>
   <body onclick="closeStartMenu()">
     <div class="notepad-window">
       <div class="title-bar">
         <div style="display: flex; align-items: center; gap: 5px">
           <img
-            src="https://win98icons.alexmeub.com/icons/png/notepad-2.png"
+            src="/icons/win95/Notepad-16.png"
             width="16"
             alt=""
           />
@@ -152,25 +153,17 @@
       </div>
     </div>
 
-    <div id="start-menu" class="start-menu" onclick="event.stopPropagation()">
-      <div class="start-menu-sidebar">Windows 95</div>
-      <a href="/" class="start-item">🏠 Home Desktop</a>
-      <a href="/illorim" class="start-item">✨ Illorim (PEP)</a>
-      <a href="/lists" class="start-item">📚 My Lists</a>
-      <a href="/404" class="start-item">🚧 Construction</a>
-      <hr style="width: 100%; margin: 0" />
-      <a href="/shutdown" class="start-item">🚪 Shut Down...</a>
-    </div>
+    <div id="start-menu" class="start-menu" onclick="event.stopPropagation()"></div>
 
     <div class="taskbar" style="margin-top: 10px">
       <button type="button" id="start-button" onclick="toggleStartMenu(event)" aria-controls="start-menu" aria-expanded="false">
-        <img src="https://win98icons.alexmeub.com/icons/png/windows-0.png" alt="" />
+        <img src="/icons/win95/Logo-16.png" alt="" />
         Start
       </button>
 
       <div class="active-app">
         <img
-          src="https://win98icons.alexmeub.com/icons/png/notepad-2.png"
+          src="/icons/win95/Notepad-16.png"
           width="16"
           style="margin-left: 10px"
           alt=""

@@ -2,13 +2,11 @@
 // then its type's, then FALLBACK_ICON, so a pin is never blank.
 import { badgeSvg } from "./badges.js";
 
-export const ICON_BASE = "https://win98icons.alexmeub.com/icons/png/";
-
 // Kept in the repo so it can't go missing.
 export const FALLBACK_ICON = { src: "/one-for-all/icons/fallback.png", pixelated: true };
 
 // A Sanity image asset → { src, pixelated }. Sanity resizes uploads on the fly (SVGs
-// can't be resized, but don't need to be). Small uploads are pixel art like the Win98
+// can't be resized, but don't need to be). Small uploads are pixel art like the Win95
 // icons, so they keep hard edges; bigger ones are drawn smoothly.
 export function sanityIcon(asset) {
   if (!asset || !asset.url) return null;

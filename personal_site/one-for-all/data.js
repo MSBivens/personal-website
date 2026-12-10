@@ -1,14 +1,10 @@
 // Loads the map's records from Sanity. They're edited in Sanity Studio (see
 // docs/adding-map-pins.md); the dataset is public, so published records are read
-// straight from Sanity's CDN without a token.
+// straight from Sanity's CDN without a token (site/sanity.js).
+import { sanityQuery } from "../site/sanity.js";
 
 // `?data=test` reads the test copy (the `development` dataset, also public) instead.
-export const TEST_DATA = new URLSearchParams(location.search).get("data") === "test";
-const SANITY = {
-  projectId: "ohnkcmr7",
-  dataset: TEST_DATA ? "development" : "production",
-  apiVersion: "2025-02-19",
-};
+export { TEST_DATA } from "../site/sanity.js";
 
 // Pin Types the code treats specially. Same IDs as studio/schemaTypes/ids.ts.
 export const TYPE = {
@@ -69,13 +65,6 @@ const QUERY = `{
   }
 }`;
 
-const QUERY_URL =
-  `https://${SANITY.projectId}.apicdn.sanity.io/v${SANITY.apiVersion}/data/query/${SANITY.dataset}` +
-  `?query=${encodeURIComponent(QUERY)}`;
-
-export async function loadMapData() {
-  const res = await fetch(QUERY_URL);
-  if (!res.ok) throw new Error(`Sanity returned ${res.status} for the map data query.`);
-  const { result } = await res.json();
-  return result;
+export function loadMapData() {
+  return sanityQuery(QUERY);
 }
