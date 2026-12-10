@@ -59,13 +59,15 @@
         color: #666;
       }
     </style>
+    <!-- Wording can be changed in Studio: Website → Site Settings (site/chrome.js). -->
+    <script type="module" src="/site/chrome.js"></script>
   </head>
   <body>
     <div class="shutdown-container text-flicker">
-      <h1>It is now safe to turn off your computer.</h1>
+      <h1 data-setting="shutdownMessage">It is now safe to turn off your computer.</h1>
     </div>
 
-    <a href="/" class="restart-hint"
+    <a href="/" class="restart-hint" data-setting="restartText"
       >Click here to restart the system</a
     >
 

@@ -1,8 +1,13 @@
-// The parts every page shares: the Start menu and the favicon, from the Start Menu and
-// Site Settings records in Studio. Pages only need an empty #start-menu (script.js opens
-// and closes it) and `<script type="module" src="/site/chrome.js">`.
+// The parts every page shares: the Start menu, the favicon and the built-in pages' wording,
+// from the Start Menu and Site Settings records in Studio. Pages need
+// `<script type="module" src="/site/chrome.js">`, plus an empty #start-menu for the menu
+// (script.js opens and closes it).
 import { ICON, SHORTCUT, sanityQuery } from "./sanity.js";
 import { iconImg, iconSrc, shortcutAnchor } from "./icons.js";
+
+// Site Settings text fields that hand-written pages can show: an element with
+// data-setting="notFoundHeading" gets that field's text, and keeps its own when it's empty.
+const TEXT_SETTINGS = ["homeTitle", "notFoundHeading", "notFoundMessage", "bsodMessage", "shutdownMessage", "restartText"];
 
 const QUERY = `{
   "menu": *[_id == "startMenu"][0]{
@@ -12,7 +17,7 @@ const QUERY = `{
       "shortcut": shortcut->${SHORTCUT}
     }
   },
-  "settings": *[_id == "siteSettings"][0]{ "favicon": favicon${ICON} }
+  "settings": *[_id == "siteSettings"][0]{ "favicon": favicon${ICON}, ${TEXT_SETTINGS.join(", ")} }
 }`;
 
 // Used when Sanity can't be reached, so the menu still gets you home.
@@ -70,12 +75,20 @@ function setFavicon(icon) {
   link.href = href;
 }
 
+function fillSettings(settings) {
+  for (const el of document.querySelectorAll("[data-setting]")) {
+    const text = settings?.[el.dataset.setting];
+    if (text) el.textContent = text;
+  }
+}
+
 const menuEl = document.getElementById("start-menu");
 setFavicon(DEFAULT_FAVICON);
 sanityQuery(QUERY)
   .then(({ menu, settings }) => {
     if (menuEl) renderMenu(menuEl, menu ?? FALLBACK_MENU);
     if (settings?.favicon) setFavicon(settings.favicon);
+    fillSettings(settings);
   })
   .catch((err) => {
     console.warn("Start menu could not be loaded:", err);

@@ -6,6 +6,8 @@
     <title>404 - File Not Found</title>
     <link rel="stylesheet" href="/style.css" />
     <script src="/script.js" defer></script>
+    <!-- Wording can be changed in Studio: Website → Site Settings (site/chrome.js). -->
+    <script type="module" src="/site/chrome.js"></script>
     <style>
       /* BSOD Specific Styling */
       #bsod {
@@ -51,7 +53,7 @@
     <div id="bsod" onclick="window.location.href = '/'">
       <div class="bsod-content">
         <div class="bsod-box">Windows</div>
-        <p>
+        <p data-setting="bsodMessage">
           A fatal exception 0E has occurred at 0028:C0011E36 in VXD VMM(01) +
           00010E36. The current application will be terminated.
         </p>
@@ -68,7 +70,7 @@
       </div>
     </div>
 
-    <div id="error-dialog" class="prop-window" style="width: 400px">
+    <div id="error-dialog" class="prop-window" style="width: min(400px, calc(100vw - 32px))">
       <div class="title-bar">
         <span>System Error</span>
         <div class="title-controls">
@@ -90,10 +92,10 @@
             alt=""
           />
           <div>
-            <p style="font-weight: bold; margin-top: 0">
+            <p style="font-weight: bold; margin-top: 0" data-setting="notFoundHeading">
               Error 404: Resource Not Found
             </p>
-            <p style="font-size: 11px">
+            <p style="font-size: 11px" data-setting="notFoundMessage">
               The system cannot find the file specified. Your resonance
               frequency is out of sync with the server.
             </p>

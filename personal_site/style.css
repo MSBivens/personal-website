@@ -181,8 +181,7 @@ html {
 
 /* The ACTUAL area where the text lives needs the scrollbar */
 .text-content,
-.view-pane,
-.file-grid {
+.view-pane {
   flex: 1;
   background: white;
   margin: 2px;
@@ -579,6 +578,12 @@ a.file-icon {
   text-decoration: underline;
 }
 
+@media (max-width: 600px) {
+  .wordpad-content {
+    padding: 20px;
+  }
+}
+
 /* Dialog box pages sit in the middle of the desktop */
 body.dialog-page {
   justify-content: center;
@@ -616,15 +621,7 @@ body.dialog-page {
    FILE EXPLORER (stories.html)
    ========================================= */
 
-/* The main container for files */
-.file-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-  grid-auto-rows: 90px;
-  gap: 10px;
-}
-
-/* Individual File Icon in Explorer */
+/* Individual File Icon in Explorer (File grid blocks, .file-list) */
 .file-icon {
   display: flex;
   flex-direction: column;
@@ -673,7 +670,6 @@ body.dialog-page {
 }
 
 /* The floating window itself */
-.story-popup,
 .prop-window {
   background: var(--win-gray);
   border: 2px outset #ffffff;
@@ -682,10 +678,6 @@ body.dialog-page {
   flex-direction: column;
 }
 
-.story-popup {
-  width: 80%;
-  height: 80%;
-}
 .prop-window {
   width: 300px;
 }
