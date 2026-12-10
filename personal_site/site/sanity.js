@@ -23,7 +23,7 @@ export async function sanityQuery(query, params = {}) {
 }
 
 // Projections shared by the site's queries. An icon is a Win95 preset or an upload; a link is
-// a path on this site or another website's address (both read by site/icons.js).
+// one of the Pages, another path on this site, or another website (both read by site/icons.js).
 export const ICON = `{ preset, "upload": upload.asset->{ url, extension } }`;
-export const LINK = `{ kind, path, url }`;
+export const LINK = `{ kind, path, url, "pageSlug": page->slug.current }`;
 export const SHORTCUT = `{ "id": _id, label, "icon": icon${ICON}, "link": link${LINK}, arrow, newTab }`;

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="" />
+    <title>Loading...</title>
+
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/script.js" defer></script>
+    <!-- Every page made in Sanity Studio is drawn here (docs/editing-the-website.md). -->
+    <script type="module" src="/site/page.js"></script>
+    <script type="module" src="/site/chrome.js"></script>
+  </head>
+  <body onclick="closeStartMenu()">
+    <main id="page" aria-busy="true">
+      <p class="page-loading">Loading...</p>
+    </main>
+
+    <div id="start-menu" class="start-menu" onclick="event.stopPropagation()"></div>
+
+    <div class="taskbar">
+      <button
+        type="button"
+        id="start-button"
+        class="start-button"
+        onclick="toggleStartMenu(event)"
+        aria-controls="start-menu"
+        aria-expanded="false"
+      >
+        <img src="/icons/win95/Logo-16.png" width="16" alt="" />
+        Start
+      </button>
+
+      <div class="active-app" id="active-app" hidden></div>
+
+      <div class="system-tray" id="clock">12:00 PM</div>
+    </div>
+  </body>
+</html>

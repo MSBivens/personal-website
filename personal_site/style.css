@@ -418,6 +418,157 @@ html {
   border: 2px inset #fff;
 }
 
+.exe-button img {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+
+/* =========================================
+   PAGES FROM SANITY (page.html, site/page.js and site/blocks.js)
+   ========================================= */
+
+/* The window is laid out as if it sat straight in <body> */
+#page {
+  display: contents;
+}
+
+.page-loading {
+  margin: auto;
+  color: white;
+  font-size: 13px;
+  text-shadow: 1px 1px 1px #000;
+  cursor: progress;
+}
+
+.title-text {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.title-text img {
+  image-rendering: pixelated;
+}
+
+.active-app img {
+  margin-left: 10px;
+  image-rendering: pixelated;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.view-pane > :first-child {
+  margin-top: 0;
+}
+
+.notice-box {
+  background: #ffffcc;
+  border: 2px inset #fff;
+  padding: 15px;
+  margin: 20px 0;
+  color: #000;
+}
+
+.notice-button {
+  margin-top: 20px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.button-row .win-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 80px;
+  justify-content: center;
+  color: #000;
+  text-decoration: none;
+}
+
+.button-row .win-btn img {
+  width: 16px;
+  height: 16px;
+  image-rendering: pixelated;
+}
+
+.page-image {
+  margin: 15px 0;
+  text-align: center;
+}
+
+.page-image img {
+  max-width: 100%;
+  height: auto;
+  border: 2px inset #fff;
+}
+
+.page-image figcaption {
+  font-size: 12px;
+  color: #444;
+  margin-top: 4px;
+}
+
+/* WordPad: a printed page in a serif font */
+.wordpad-content {
+  padding: 40px;
+  line-height: 1.6;
+  font-family: "Times New Roman", serif;
+  font-size: 16px;
+}
+
+.wordpad-content > * {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wordpad-content h1 {
+  text-align: center;
+  text-decoration: underline;
+}
+
+/* Dialog box pages sit in the middle of the desktop */
+body.dialog-page {
+  justify-content: center;
+  align-items: center;
+}
+
+.dialog-window {
+  width: min(400px, calc(100vw - 32px));
+  margin-bottom: 35px; /* clear of the taskbar */
+}
+
+.dialog-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 25px 30px;
+  font-size: 13px;
+}
+
+.dialog-icon {
+  flex: none;
+  image-rendering: pixelated;
+}
+
+.dialog-content {
+  flex: 1;
+  margin: 0;
+}
+
+.dialog-content > :first-child {
+  margin-top: 0;
+}
+
 /* =========================================
    FILE EXPLORER (stories.html)
    ========================================= */

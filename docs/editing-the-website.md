@@ -1,6 +1,6 @@
 # Editing the website
 
-The desktop icons on the home page and the Start menu on every page are edited in **Sanity Studio**:
+The site's pages, the desktop icons on the home page and the Start menu on every page are edited in **Sanity Studio**:
 <https://mikeybivs.sanity.studio>, under **Website** in the sidebar. Publish a change and it shows on the site the next time a page loads (Sanity's CDN can take up to a minute). There's no code to edit and nothing to deploy.
 
 (The campaign map has its own section, **One For All map**, and its own guide: [adding-map-pins.md](adding-map-pins.md).)
@@ -9,10 +9,46 @@ The desktop icons on the home page and the Start menu on every page are edited i
 
 | Sidebar | What it's for |
 |---|---|
+| **Website → Pages** | Every page made in Studio (ReadMe, lists, Illorim and any you add), each at its own address. |
 | **Website → Desktop** | Which Shortcuts sit on the home page, in order (left to right, then the next row). |
 | **Website → Start Menu** | What's in the Start menu on every page, top to bottom, plus separator lines and the sideways sidebar text. |
 | **Website → Shortcuts** | Every link with a name and an icon, like `PEP.LNK`. A Shortcut does nothing until you put it on the Desktop or in the Start Menu. |
 | **Website → Site Settings** | The browser tab icon. |
+
+## Make a new page
+
+1. **Website → Pages → Create**.
+2. **Name**: what the taskbar shows, e.g. `projects.txt`.
+3. **Address**: click **Generate** or type one, e.g. `projects`. The page will be at `msbivens.com/projects`. Use letters, numbers, `-` and `_`, and `/` for sub-pages (`stories/my-story`). A few addresses are taken by the site itself (`404`, `shutdown`, `secret`, `one-for-all`, `stories` and so on); Studio says so if you pick one.
+4. **Content**: **Add item** and pick a block. Drag blocks to reorder.
+5. Open the **Window** tab to pick the **Window style**, and optionally a **Window title**, **Icon**, where the **Close button goes to**, and a **Description** for search engines.
+6. **Publish**. The page is live straight away. To put it on the desktop or in the Start menu, make a Shortcut for it (below) with **Link → One of your pages**.
+
+The ⋯ menu at the top of a page has **Open preview**, which opens it on the site.
+
+### Window styles
+
+| Style | Looks like |
+|---|---|
+| **Notepad** | ReadMe.txt and lists.txt: plain text with a File/Edit/Search/Help menu bar. The title bar says "<name> - Notepad". |
+| **WordPad** | The stories: a serif document, centred on the page. |
+| **Program** | Illorim.exe: a gradient title bar. Put a **Tabs** block in the content to get real tabs under the title bar. |
+| **Dialog box** | A small centred message box with an icon, like an alert. Add a **Buttons** block for its buttons. |
+
+### Blocks
+
+| Block | What it is |
+|---|---|
+| **Text** | Formatted text: headings, bold, italic, underline, bullet or numbered lists, links, and **Centred** paragraphs. Shift+Enter starts a new line without a gap. |
+| **Divider line** | A horizontal line. |
+| **Link list** | A `[Heading]` and a list of links, like lists.txt. Each link can have text before it (`Book:`) and after it (`(Book History)`). |
+| **Notice box** | The yellow box on Illorim, with an optional bold opening and an optional button. |
+| **Buttons** | A row of Windows buttons, each a link. |
+| **Image** | An uploaded picture with an optional caption. |
+| **Embedded page** | Another page in a frame (e.g. `/one-for-all`), or placeholder text like "[ Coming Soon! ]" when there's no address. |
+| **Tabs** | Tabs, each holding its own blocks. |
+
+Links in Text, Link lists, Notice boxes and Buttons work like Shortcut links: **One of your pages** (follows the page if its address changes), **Another address on this site**, or **Another website** (opens in a new tab).
 
 ## Add a link to another website (like PEP.LNK)
 
@@ -27,7 +63,7 @@ Links to other websites automatically get the little shortcut arrow on their ico
 
 ## Add a page of this site to the desktop or menu
 
-Same steps, but under **Link** choose **A page on this site** and type the address after `msbivens.com`, starting with `/`: `/` for home, `/lists`, `/one-for-all` and so on.
+Same steps, but under **Link** choose **One of your pages** and pick it. For addresses that aren't Pages in Studio (`/` for home, `/one-for-all`, `/shutdown`), choose **Another address on this site** and type it, starting with `/`.
 
 ## The Start menu
 
@@ -52,9 +88,11 @@ The Windows 95 icons in the picker are served by the site itself (`personal_site
 
 - `npm run dev` in `studio/` opens a local Studio that edits the **test copy** (the `development` dataset), not the live site.
 - Add `?data=test` to any page address (e.g. `https://www.msbivens.com/?data=test`) to see the test copy.
+- A local web server doesn't send unknown addresses to the page shell the way Vercel does, so open pages there as `/page?slug=lists&data=test`.
 
 ## Good to know
 
 - Everything published is public: anyone can read it through Sanity's API. Unpublished drafts stay private.
-- If Sanity can't be reached, the Start menu falls back to Home and Shut Down, and the desktop shows an error.
+- If Sanity can't be reached, the Start menu falls back to Home and Shut Down, and the desktop and pages show an error.
+- An address with no published Page goes to the 404 page, so unpublishing a page takes it offline.
 - A new site address (another domain or a preview URL) has to be added under **API → CORS origins** at [sanity.io/manage](https://www.sanity.io/manage) (project `ohnkcmr7`), or pages there can't read Sanity.

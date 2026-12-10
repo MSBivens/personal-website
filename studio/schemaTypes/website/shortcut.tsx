@@ -62,10 +62,10 @@ export const shortcut = defineType({
   ],
   orderings: [{title: 'Name', name: 'label', by: [{field: 'label', direction: 'asc'}]}],
   preview: {
-    select: {label: 'label', preset: 'icon.preset', upload: 'icon.upload', link: 'link'},
-    prepare: ({label, preset, upload, link}) => ({
+    select: {label: 'label', preset: 'icon.preset', upload: 'icon.upload', link: 'link', pageSlug: 'link.page.slug.current'},
+    prepare: ({label, preset, upload, link, pageSlug}) => ({
       title: label,
-      subtitle: describeLink(link),
+      subtitle: describeLink(link, pageSlug),
       media: iconMedia(preset, upload),
     }),
   },
