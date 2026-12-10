@@ -86,7 +86,7 @@ const SECRET_KEY = "onsyn";
 const fileMetadata = {
   Lanuella: {
     name: "Lanuella_and_Lanuer.doc",
-    icon: "https://win98icons.alexmeub.com/icons/png/notepad_file-0.png",
+    icon: "/icons/win95/FileText-32.png",
     type: "Microsoft WordPad Document",
     size: "4.2 KB (4,302 bytes)",
     date: "Tuesday, October 24, 1995",
@@ -94,7 +94,7 @@ const fileMetadata = {
   },
   Locked: {
     name: "Locked_Archive.doc",
-    icon: "https://win98icons.alexmeub.com/icons/png/file_locked-0.png",
+    icon: "/icons/win95/Lock-32.png",
     type: "Encrypted System File",
     size: "??? KB",
     date: "UNKNOWN",

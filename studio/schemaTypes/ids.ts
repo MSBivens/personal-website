@@ -27,6 +27,10 @@ export const CAMPAIGN_ID = 'campaign'
 
 export const FIXED_TYPE_IDS: string[] = Object.values(TYPE_IDS)
 
+// The website's single records (schemaTypes/website/), each with its type's name as its ID.
+// The site reads them by these IDs (personal_site/site/).
+export const SINGLETON_TYPES = ['desktop', 'startMenu', 'siteSettings']
+
 /** The Pin Type a pin (or draft) currently points at, if any. */
 export const typeIdOf = (document: unknown) =>
   (document as {type?: {_ref?: string}} | undefined)?.type?._ref

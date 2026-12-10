@@ -38,6 +38,7 @@
       defer
     ></script>
     <script src="/script.js" defer></script>
+    <script type="module" src="/site/chrome.js"></script>
     <!-- A module, so it runs after the deferred Leaflet scripts above -->
     <script type="module" src="/one-for-all/map.js"></script>
   </head>
@@ -46,7 +47,7 @@
       <div class="title-bar gradient">
         <div style="display: flex; align-items: center; gap: 5px">
           <img
-            src="https://win98icons.alexmeub.com/icons/png/world_star-1.png"
+            src="/icons/win95/Globe-16.png"
             width="16"
             alt=""
           />
@@ -69,7 +70,7 @@
           title="Click a spot on the map to get its coordinates"
         >
           <img
-            src="https://win98icons.alexmeub.com/icons/png/magnifying_glass-1.png"
+            src="/icons/win95/Binoc-16.png"
             width="16"
             height="16"
             alt=""
@@ -96,7 +97,7 @@
           hidden
         >
           <img
-            src="https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png"
+            src="/icons/win95/FolderOpen-16.png"
             width="16"
             height="16"
             alt=""
@@ -112,7 +113,7 @@
           hidden
         >
           <img
-            src="https://win98icons.alexmeub.com/icons/png/message_envelope_open-0.png"
+            src="/icons/win95/Mail-16.png"
             width="16"
             height="16"
             alt=""
@@ -129,7 +130,7 @@
           title="Things the party could still pursue"
           hidden
         >
-          <img src="https://win98icons.alexmeub.com/icons/png/notepad-0.png" width="16" height="16" alt="" />
+          <img src="/icons/win95/Notepad-16.png" width="16" height="16" alt="" />
           <span class="btn-label"><span class="label-long">Open threads</span><span class="label-short">Threads</span></span>
         </button>
         <!-- Phones only: the Find box opens on its own row, and the Legend as a sheet -->
@@ -142,7 +143,7 @@
           title="Find a record"
         >
           <img
-            src="https://win98icons.alexmeub.com/icons/png/search_file-0.png"
+            src="/icons/win95/FileFind-16.png"
             width="16"
             height="16"
             alt=""
@@ -157,7 +158,7 @@
           title="Show or hide pins and lines"
         >
           <img
-            src="https://win98icons.alexmeub.com/icons/png/check-0.png"
+            src="/icons/win95/Tick-16.png"
             width="16"
             height="16"
             alt=""
@@ -312,15 +313,7 @@
       </div>
     </div>
 
-    <div id="start-menu" class="start-menu" onclick="event.stopPropagation()">
-      <div class="start-menu-sidebar">Windows 95</div>
-      <a href="/" class="start-item">🏠 Home Desktop</a>
-      <a href="/illorim" class="start-item">✨ Illorim (PEP)</a>
-      <a href="/lists" class="start-item">📚 My Lists</a>
-      <a href="/404" class="start-item">🚧 Construction</a>
-      <hr style="width: 100%; margin: 0" />
-      <a href="/shutdown" class="start-item">🚪 Shut Down...</a>
-    </div>
+    <div id="start-menu" class="start-menu" onclick="event.stopPropagation()"></div>
 
     <div class="taskbar">
       <button
@@ -332,7 +325,7 @@
         aria-expanded="false"
       >
         <img
-          src="https://win98icons.alexmeub.com/icons/png/windows-0.png"
+          src="/icons/win95/Logo-16.png"
           width="16"
           alt=""
         />
@@ -341,7 +334,7 @@
 
       <div class="active-app">
         <img
-          src="https://win98icons.alexmeub.com/icons/png/world_star-1.png"
+          src="/icons/win95/Globe-16.png"
           width="16"
           style="margin-left: 10px"
           alt=""

@@ -2,9 +2,11 @@
   "name": "personal-website",
   "private": true,
   "scripts": {
-    "tiles": "node tools/make-tiles.js"
+    "tiles": "node tools/make-tiles.js",
+    "icons": "node tools/win95-icons.js"
   },
   "devDependencies": {
+    "@react95/icons": "2.16.0",
     "sharp": "^0.34.5"
   }
 }

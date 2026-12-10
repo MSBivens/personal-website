@@ -3,12 +3,13 @@ import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {withPartyTrail} from './actions/partyTrail'
 import {schemaTypes} from './schemaTypes'
-import {API_VERSION, FIXED_TYPE_IDS, randomKey} from './schemaTypes/ids'
+import {API_VERSION, FIXED_TYPE_IDS, SINGLETON_TYPES, randomKey} from './schemaTypes/ids'
 import {structure} from './structure'
 
 // Kept out of the global Create menu: the per-type lists in structure.ts and a Location's
-// "Add … here" buttons pass their parameters, and Campaign Settings is a single record.
-const HIDDEN_TEMPLATES = ['pin-by-type', 'pin-at-location', 'status-by-type', 'campaign']
+// "Add … here" buttons pass their parameters, and Campaign Settings and the website's
+// Desktop, Start Menu and Site Settings are single records.
+const HIDDEN_TEMPLATES = ['pin-by-type', 'pin-at-location', 'status-by-type', 'campaign', ...SINGLETON_TYPES]
 
 // A new pin of a type starts with that type's first status, and a Details row for each of
 // the type's suggested details.
@@ -88,10 +89,11 @@ export default defineConfig({
         : prev,
     actions: (prev, {schemaType, documentId, getClient}) => {
       // The map's code relies on these Pin Types, so they can be renamed but not removed.
-      // Campaign Settings is a single fixed record.
+      // Campaign Settings and the website's single records are fixed records.
       if (
         (schemaType === 'pinType' && documentId && FIXED_TYPE_IDS.includes(documentId)) ||
-        schemaType === 'campaign'
+        schemaType === 'campaign' ||
+        SINGLETON_TYPES.includes(schemaType)
       ) {
         return prev.filter(({action}) => action !== 'delete' && action !== 'unpublish' && action !== 'duplicate')
       }

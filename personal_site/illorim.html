@@ -7,13 +7,14 @@
 
     <link rel="stylesheet" href="/style.css" />
     <script src="/script.js" defer></script>
+    <script type="module" src="/site/chrome.js"></script>
   </head>
   <body onclick="closeStartMenu()">
     <div class="program-window">
       <div class="title-bar gradient">
         <div style="display: flex; align-items: center; gap: 5px">
           <img
-            src="https://win98icons.alexmeub.com/icons/png/world-0.png"
+            src="/icons/win95/Earth-16.png"
             width="16"
             alt=""
           />
@@ -77,7 +78,7 @@
           short stories are stored in the main directory. <br /><br />
           <a href="/stories" class="exe-button">
             <img
-              src="https://win98icons.alexmeub.com/icons/png/directory_open_file_mydocs-4.png"
+              src="/icons/win95/FolderOpen-32.png"
               width="24"
               alt=""
             />
@@ -96,15 +97,7 @@
       </div>
     </div>
 
-    <div id="start-menu" class="start-menu" onclick="event.stopPropagation()">
-      <div class="start-menu-sidebar">Windows 95</div>
-      <a href="/" class="start-item">🏠 Home Desktop</a>
-      <a href="/illorim" class="start-item">✨ Illorim (PEP)</a>
-      <a href="/lists" class="start-item">📚 My Lists</a>
-      <a href="/404" class="start-item">🚧 Construction</a>
-      <hr style="width: 100%; margin: 0" />
-      <a href="/shutdown" class="start-item">🚪 Shut Down...</a>
-    </div>
+    <div id="start-menu" class="start-menu" onclick="event.stopPropagation()"></div>
 
     <div class="taskbar">
       <button
@@ -116,7 +109,7 @@
         aria-expanded="false"
       >
         <img
-          src="https://win98icons.alexmeub.com/icons/png/windows-0.png"
+          src="/icons/win95/Logo-16.png"
           width="16"
           alt=""
         />
@@ -125,7 +118,7 @@
 
       <div class="active-app">
         <img
-          src="https://win98icons.alexmeub.com/icons/png/world-0.png"
+          src="/icons/win95/Earth-16.png"
           width="16"
           style="margin-left: 10px"
           alt=""

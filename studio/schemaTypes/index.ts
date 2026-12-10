@@ -7,6 +7,7 @@ import {pinStatus} from './pinStatus'
 import {pinType} from './pinType'
 import {rank} from './rank'
 import {relationshipType} from './relationshipType'
+import {websiteTypes} from './website'
 
 export const schemaTypes = [
   pin,
@@ -18,4 +19,5 @@ export const schemaTypes = [
   relationshipType,
   connection,
   campaign,
+  ...websiteTypes,
 ]

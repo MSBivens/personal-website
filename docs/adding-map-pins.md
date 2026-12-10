@@ -8,6 +8,8 @@ Everything on the campaign map at `/one-for-all` (pins, Locations and the lines 
 
 ## What's in the Studio
 
+Everything below is under **One For All map** in the Studio sidebar. (**Website** holds the rest of the site; see [editing-the-website.md](editing-the-website.md).)
+
 | Sidebar | What it holds |
 |---|---|
 | **Pins** | Every record, in one list per Pin Type plus **All pins**. Use the create button at the top of a type's list and the new pin starts with that type (and its first status) already chosen. |
@@ -19,7 +21,7 @@ Everything on the campaign map at `/one-for-all` (pins, Locations and the lines 
 | **Settings → Ranks** | Member ranks and their icons. |
 | **Settings → Relationship Types** | The kinds of lines you can draw between records, and how each looks. See *Relationship lines* below. |
 
-The starting types are Member, Enemy, Resource, Safe House, Landmark, NPC, Soul Item, Rumor, World Event, Dungeon, Quest and Post Office, with Win98 placeholder icons you can replace. Those twelve can be renamed but not deleted, because the map's code relies on them. Post Offices never appear on the map; they're waypoints for communication lines.
+The starting types are Member, Enemy, Resource, Safe House, Landmark, NPC, Soul Item, Rumor, World Event, Dungeon, Quest and Post Office, with placeholder icons you can replace. Those twelve can be renamed but not deleted, because the map's code relies on them. Post Offices never appear on the map; they're waypoints for communication lines.
 
 **Which icon a pin shows:** its own **Icon override** if it has one, then (for members) its rank's icon, then its type's icon. If none of those is set, the map shows a red question mark.
 
