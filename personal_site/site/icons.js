@@ -28,6 +28,8 @@ export function iconImg(icon, size = 32, className = "") {
 export function linkTarget(link) {
   if (link?.kind === "url" && link.url) return { href: link.url, external: true };
   if (link?.kind === "path" && link.path) return { href: link.path, external: false };
+  // A page that was deleted or unpublished has no slug, so the link is left out.
+  if (link?.kind === "page" && link.pageSlug) return { href: `/${link.pageSlug}`, external: false };
   return null;
 }
 

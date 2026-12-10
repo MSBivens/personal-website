@@ -83,6 +83,12 @@ export default defineConfig({
   },
 
   document: {
+    // "Open preview" in a page's ⋯ menu opens it on the site (the test copy from the local Studio).
+    productionUrl: async (prev, {document, dataset}) => {
+      const slug = (document as {slug?: {current?: string}}).slug?.current
+      if (document._type !== 'page' || !slug) return prev
+      return `https://www.msbivens.com/${slug}${dataset === 'development' ? '?data=test' : ''}`
+    },
     newDocumentOptions: (prev, {creationContext}) =>
       creationContext.type === 'global'
         ? prev.filter((item) => !HIDDEN_TEMPLATES.includes(item.templateId))

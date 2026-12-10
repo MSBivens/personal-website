@@ -39,24 +39,9 @@ function updateClock() {
 }
 
 /**
- * ILLORIM & STORIES LOGIC
- * Standardizing tab and modal behavior
+ * STORIES LOGIC
+ * Modal behavior (tabs on Sanity pages are handled in site/blocks.js)
  */
-function switchTab(tabName) {
-  const lore = document.getElementById("lore");
-  const map = document.getElementById("map");
-  if (lore && map) {
-    lore.style.display = tabName === "lore" ? "block" : "none";
-    map.style.display = tabName === "map" ? "block" : "none";
-
-    // Update tab styling
-    const tabs = document.querySelectorAll(".tab");
-    tabs.forEach((t) => t.classList.remove("active"));
-    if (tabName === "lore") tabs[0].classList.add("active");
-    else tabs[1].classList.add("active");
-  }
-}
-
 function openModal(id) {
   const modal = document.getElementById(id);
   if (modal) modal.style.display = "flex";

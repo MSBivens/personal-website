@@ -17,6 +17,7 @@ export const structure: StructureResolver = (S, context) =>
             .id('website')
             .title('Website')
             .items([
+              S.documentTypeListItem('page').title('Pages'),
               singleton(S, 'desktop', 'Desktop'),
               singleton(S, 'startMenu', 'Start Menu'),
               S.documentTypeListItem('shortcut').title('Shortcuts'),
