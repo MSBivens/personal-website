@@ -1,4 +1,5 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {iconMedia} from './icon'
 import {describeLink} from './link'
 
 // The building blocks of a Page's content. The site draws each one in
@@ -223,8 +224,102 @@ export const embedBlock = defineType({
   },
 })
 
+export const fileGridBlock = defineType({
+  name: 'fileGridBlock',
+  title: 'File grid',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'files',
+      title: 'Files',
+      type: 'array',
+      description: 'Left to right. Right-clicking a file shows its Properties.',
+      of: [
+        defineArrayMember({
+          name: 'file',
+          title: 'File',
+          type: 'object',
+          fieldsets: [{name: 'properties', title: 'Properties (shown on right-click)', options: {collapsible: true}}],
+          fields: [
+            defineField({
+              name: 'name',
+              title: 'File name',
+              type: 'string',
+              description: 'e.g. "LanuellaAndLanuer.doc".',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({name: 'icon', title: 'Icon', type: 'siteIcon'}),
+            defineField({
+              name: 'locked',
+              title: 'Locked',
+              type: 'boolean',
+              description: 'Opening it asks for the decryption key instead of following a link.',
+              initialValue: false,
+            }),
+            defineField({
+              name: 'link',
+              title: 'Opens',
+              type: 'siteLink',
+              hidden: ({parent}) => Boolean((parent as {locked?: boolean} | undefined)?.locked),
+            }),
+            defineField({name: 'type', title: 'Type', type: 'string', fieldset: 'properties', description: 'e.g. "Microsoft WordPad Document".'}),
+            defineField({name: 'size', title: 'Size', type: 'string', fieldset: 'properties', description: 'e.g. "4.2 KB (4,302 bytes)".'}),
+            defineField({name: 'created', title: 'Created', type: 'string', fieldset: 'properties', description: 'Free text, e.g. "Tuesday, October 24, 1995".'}),
+            defineField({name: 'note', title: 'Note', type: 'string', fieldset: 'properties', description: 'Optional. Shown in red italics.'}),
+          ],
+          preview: {
+            select: {name: 'name', locked: 'locked', preset: 'icon.preset', upload: 'icon.upload', link: 'link', pageSlug: 'link.page.slug.current'},
+            prepare: ({name, locked, preset, upload, link, pageSlug}) => ({
+              title: name,
+              subtitle: locked ? 'Locked' : describeLink(link, pageSlug),
+              media: iconMedia(preset, upload),
+            }),
+          },
+        }),
+      ],
+    }),
+  ],
+  preview: {
+    select: {files: 'files'},
+    prepare: ({files}) => ({
+      title: (files as {name?: string}[] | undefined)?.map((file) => file.name).join(', ') || 'File grid',
+      subtitle: 'File grid',
+    }),
+  },
+})
+
+export const iconGridBlock = defineType({
+  name: 'iconGridBlock',
+  title: 'Icon grid',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'shortcuts',
+      title: 'Shortcuts',
+      type: 'array',
+      description: 'Shortcuts shown as icons, like on the desktop.',
+      of: [defineArrayMember({type: 'reference', to: [{type: 'shortcut'}]})],
+      validation: (rule) => rule.unique(),
+    }),
+  ],
+  preview: {
+    select: {count: 'shortcuts.length'},
+    prepare: ({count}) => ({title: `${count ?? 0} shortcuts`, subtitle: 'Icon grid'}),
+  },
+})
+
 // Every block but Tabs, which can't go inside a tab.
-const INNER_BLOCKS = ['textBlock', 'linkListBlock', 'calloutBlock', 'buttonsBlock', 'imageBlock', 'embedBlock', 'dividerBlock']
+const INNER_BLOCKS = [
+  'textBlock',
+  'linkListBlock',
+  'calloutBlock',
+  'buttonsBlock',
+  'imageBlock',
+  'embedBlock',
+  'dividerBlock',
+  'fileGridBlock',
+  'iconGridBlock',
+]
 
 export const tabsBlock = defineType({
   name: 'tabsBlock',
@@ -283,5 +378,7 @@ export const blockTypes = [
   buttonsBlock,
   imageBlock,
   embedBlock,
+  fileGridBlock,
+  iconGridBlock,
   tabsBlock,
 ]

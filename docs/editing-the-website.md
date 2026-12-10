@@ -9,7 +9,7 @@ The site's pages, the desktop icons on the home page and the Start menu on every
 
 | Sidebar | What it's for |
 |---|---|
-| **Website → Pages** | Every page made in Studio (ReadMe, lists, Illorim and any you add), each at its own address. |
+| **Website → Pages** | Every page made in Studio (ReadMe, lists, Illorim, Stories, the stories themselves and any you add), each at its own address. |
 | **Website → Desktop** | Which Shortcuts sit on the home page, in order (left to right, then the next row). |
 | **Website → Start Menu** | What's in the Start menu on every page, top to bottom, plus separator lines and the sideways sidebar text. |
 | **Website → Shortcuts** | Every link with a name and an icon, like `PEP.LNK`. A Shortcut does nothing until you put it on the Desktop or in the Start Menu. |
@@ -19,7 +19,7 @@ The site's pages, the desktop icons on the home page and the Start menu on every
 
 1. **Website → Pages → Create**.
 2. **Name**: what the taskbar shows, e.g. `projects.txt`.
-3. **Address**: click **Generate** or type one, e.g. `projects`. The page will be at `msbivens.com/projects`. Use letters, numbers, `-` and `_`, and `/` for sub-pages (`stories/my-story`). A few addresses are taken by the site itself (`404`, `shutdown`, `secret`, `one-for-all`, `stories` and so on); Studio says so if you pick one.
+3. **Address**: click **Generate** or type one, e.g. `projects`. The page will be at `msbivens.com/projects`. Use letters, numbers, `-` and `_`, and `/` for sub-pages (`stories/my-story`). A few addresses are taken by the site itself (`404`, `shutdown`, `secret`, `one-for-all` and so on); Studio says so if you pick one.
 4. **Content**: **Add item** and pick a block. Drag blocks to reorder.
 5. Open the **Window** tab to pick the **Window style**, and optionally a **Window title**, **Icon**, where the **Close button goes to**, and a **Description** for search engines.
 6. **Publish**. The page is live straight away. To put it on the desktop or in the Start menu, make a Shortcut for it (below) with **Link → One of your pages**.
@@ -33,6 +33,7 @@ The ⋯ menu at the top of a page has **Open preview**, which opens it on the si
 | **Notepad** | ReadMe.txt and lists.txt: plain text with a File/Edit/Search/Help menu bar. The title bar says "<name> - Notepad". |
 | **WordPad** | The stories: a serif document, centred on the page. |
 | **Program** | Illorim.exe: a gradient title bar. Put a **Tabs** block in the content to get real tabs under the title bar. |
+| **Explorer** | The Stories folder: an address bar showing the **Folder address** (e.g. `C:\Illorim\Stories`) above a **File grid**. The title bar says "Exploring - <folder address>". |
 | **Dialog box** | A small centred message box with an icon, like an alert. Add a **Buttons** block for its buttons. |
 
 ### Blocks
@@ -46,7 +47,16 @@ The ⋯ menu at the top of a page has **Open preview**, which opens it on the si
 | **Buttons** | A row of Windows buttons, each a link. |
 | **Image** | An uploaded picture with an optional caption. |
 | **Embedded page** | Another page in a frame (e.g. `/one-for-all`), or placeholder text like "[ Coming Soon! ]" when there's no address. |
+| **File grid** | Files in a folder, like Stories. Each has a name, an icon and what it opens, plus **Properties** (type, size, created date, a red note) shown when someone right-clicks it. A **Locked** file asks for the decryption key instead; the key itself is kept in the site's code, not in Studio, because Studio's content is public. |
+| **Icon grid** | Shortcuts shown as icons on the page, like a small desktop. |
 | **Tabs** | Tabs, each holding its own blocks. |
+
+### Add a story
+
+1. **Website → Pages → Create**: **Name** e.g. `The Dawn Gate.doc`, **Address** e.g. `stories/TheDawnGate`, **Window style** WordPad, **Close button goes to** One of your pages → Stories.
+2. Add a **Text** block: a **Big heading** for the title, then the paragraphs. A **Centred** paragraph in italics makes an `*** END OF RECORD ***` line.
+3. **Publish**.
+4. Open the **Stories** page, and in its **File grid** add a file: the file name, an icon, **Opens** → One of your pages → the new story, and its Properties. **Publish**.
 
 Links in Text, Link lists, Notice boxes and Buttons work like Shortcut links: **One of your pages** (follows the page if its address changes), **Another address on this site**, or **Another website** (opens in a new tab).
 

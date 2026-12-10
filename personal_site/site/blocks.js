@@ -1,7 +1,7 @@
 // Draws a Page's content blocks (studio/schemaTypes/website/blocks.tsx) as Win95 markup.
 // Everything is built with DOM methods, so text from Studio is never parsed as HTML.
-import { ICON, LINK } from "./sanity.js";
-import { iconImg, linkTarget } from "./icons.js";
+import { ICON, LINK, SHORTCUT } from "./sanity.js";
+import { iconImg, iconSrc, linkTarget, shortcutIcon } from "./icons.js";
 
 // The fields each block needs. Tabs hold the other blocks.
 const FIELDS = `
@@ -11,7 +11,11 @@ const FIELDS = `
   _type == "calloutBlock" => { title, text, "button": button{ label, "icon": icon${ICON}, "link": link${LINK} } },
   _type == "buttonsBlock" => { "buttons": buttons[]{ _key, label, "icon": icon${ICON}, "link": link${LINK} } },
   _type == "imageBlock" => { alt, caption, "image": image.asset->{ url, extension } },
-  _type == "embedBlock" => { url, title, placeholder }`;
+  _type == "embedBlock" => { url, title, placeholder },
+  _type == "fileGridBlock" => {
+    "files": files[]{ _key, name, locked, type, size, created, note, "icon": icon${ICON}, "link": link${LINK} }
+  },
+  _type == "iconGridBlock" => { "shortcuts": shortcuts[]->${SHORTCUT} }`;
 export const BLOCKS = `{${FIELDS},
   _type == "tabsBlock" => { "tabs": tabs[]{ _key, label, "content": content[]{${FIELDS}} } }
 }`;
@@ -138,6 +142,50 @@ function embed({ url, title, placeholder }) {
   return el("div", "map-frame", frame, url ? null : el("div", "map-placeholder", placeholder ?? ""));
 }
 
+// Fills the Properties box in page.html (#prop-modal) for a file and opens it. The location
+// is the folder shown in the Explorer address bar.
+function showProperties(file) {
+  const set = (id, value) => (document.getElementById(id).textContent = value ?? "");
+  set("prop-filename", file.name);
+  set("prop-type", file.type);
+  set("prop-location", document.querySelector(".address-input")?.textContent);
+  set("prop-size", file.size);
+  set("prop-date", file.created);
+  set("prop-note", file.note);
+  document.getElementById("prop-icon").src = iconSrc(file.icon, 32) ?? "";
+  openModal("prop-modal"); // script.js
+}
+
+function fileGrid({ files }) {
+  return el(
+    "div",
+    "file-list",
+    ...(files ?? []).map((file) => {
+      const label = [iconImg(file.icon, 32, "icon-img"), el("span", "file-name", file.name ?? "")];
+      let item;
+      if (file.locked) {
+        // The key check stays in script.js, out of Studio, because Sanity's data is public.
+        item = el("button", "file-icon", ...label);
+        item.type = "button";
+        item.addEventListener("click", () => attemptDecrypt()); // script.js
+      } else {
+        item = anchor(file.link, "file-icon", ...label);
+      }
+      if (file.type || file.size || file.created || file.note) {
+        item.addEventListener("contextmenu", (event) => {
+          event.preventDefault();
+          showProperties(file);
+        });
+      }
+      return item;
+    }),
+  );
+}
+
+function iconGrid({ shortcuts }) {
+  return el("div", "icon-grid", ...(shortcuts ?? []).filter(Boolean).map(shortcutIcon).filter(Boolean));
+}
+
 /** Tab buttons plus one pane per tab; the first tab starts open. */
 export function tabs({ tabs: list }) {
   const fragment = document.createDocumentFragment();
@@ -173,6 +221,8 @@ const RENDERERS = {
   buttonsBlock: buttons,
   imageBlock: image,
   embedBlock: embed,
+  fileGridBlock: fileGrid,
+  iconGridBlock: iconGrid,
   tabsBlock: tabs,
 };
 

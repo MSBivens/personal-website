@@ -9,14 +9,21 @@ export const WINDOW_STYLES = [
   {title: 'Notepad (plain text, like ReadMe.txt)', value: 'notepad'},
   {title: 'WordPad (a document, like the stories)', value: 'wordpad'},
   {title: 'Program (gradient title bar, like Illorim.exe; put Tabs first for tabs)', value: 'program'},
+  {title: 'Explorer (a folder of files, like Stories; use a File grid)', value: 'explorer'},
   {title: 'Dialog box (a small centred message)', value: 'dialog'},
 ]
 
 // Each style's default icon. Same as WINDOW_STYLES in personal_site/site/page.js.
-const DEFAULT_ICON: Record<string, string> = {notepad: 'Notepad', wordpad: 'Wordpad', program: 'Globe', dialog: 'InfoBubble'}
+const DEFAULT_ICON: Record<string, string> = {
+  notepad: 'Notepad',
+  wordpad: 'Wordpad',
+  program: 'Globe',
+  explorer: 'FolderOpen',
+  dialog: 'InfoBubble',
+}
 
 // Addresses taken by files in personal_site/, which would hide a page with the same address.
-const RESERVED = ['404', 'shutdown', 'secret', 'one-for-all', 'page', 'site', 'icons', 'stories', 'index']
+const RESERVED = ['404', 'shutdown', 'secret', 'one-for-all', 'page', 'site', 'icons', 'index']
 
 const slugify = (input: string) =>
   input
@@ -78,6 +85,15 @@ export const page = defineType({
       options: {list: WINDOW_STYLES, layout: 'radio'},
       initialValue: 'notepad',
       validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'folderPath',
+      title: 'Folder address',
+      type: 'string',
+      group: 'window',
+      description:
+        'Shown in the address bar and in each file\'s Properties, e.g. "C:\\Illorim\\Stories". The window title becomes "Exploring - <folder address>".',
+      hidden: ({document}) => document?.windowStyle !== 'explorer',
     }),
     defineField({
       name: 'windowTitle',

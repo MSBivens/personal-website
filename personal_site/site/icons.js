@@ -56,3 +56,17 @@ export function showsArrow(shortcut) {
   if (shortcut.arrow === "hide") return false;
   return linkTarget(shortcut.link)?.external ?? false;
 }
+
+/** A Shortcut as a desktop-style icon (the desktop and Icon grid blocks), or null without a link. */
+export function shortcutIcon(shortcut) {
+  const a = shortcutAnchor(shortcut, "icon");
+  if (!a) return null;
+  const frame = document.createElement("span");
+  frame.className = "icon-frame";
+  const img = iconImg(shortcut.icon, 32, "icon-img");
+  if (img) frame.append(img);
+  // Win95's shortcut arrow is a full-size overlay with the arrow in its corner.
+  if (showsArrow(shortcut)) frame.append(iconImg({ preset: "Shortcut" }, 32, "icon-arrow"));
+  a.append(frame, shortcut.label);
+  return a;
+}
