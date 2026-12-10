@@ -13,7 +13,7 @@ The site's pages, the desktop icons on the home page and the Start menu on every
 | **Website → Desktop** | Which Shortcuts sit on the home page, in order (left to right, then the next row). |
 | **Website → Start Menu** | What's in the Start menu on every page, top to bottom, plus separator lines and the sideways sidebar text. |
 | **Website → Shortcuts** | Every link with a name and an icon, like `PEP.LNK`. A Shortcut does nothing until you put it on the Desktop or in the Start Menu. |
-| **Website → Site Settings** | The browser tab icon. |
+| **Website → Site Settings** | The browser tab icon on every page, the home page's tab title, and the wording of the 404 page (including the blue screen after five Retries) and the Shut Down page. An empty field keeps the original wording. |
 
 ## Make a new page
 
@@ -89,6 +89,14 @@ Drag items to reorder, then **Publish**.
 - To take a Shortcut off the desktop or out of the menu, remove it from that list (the **⋯** menu on the row → **Remove**) and publish. The Shortcut itself stays, ready to reuse.
 - To delete a Shortcut for good, remove it from the Desktop and Start Menu first; Studio won't delete one that's still in use.
 - Desktop, Start Menu and Site Settings are single records and can't be deleted.
+
+## What stays in code
+
+A few things aren't in Studio, on purpose:
+
+- The **secret page** (`/secret`) and the **decryption key** for locked files (`script.js`). Studio's content is public, so a key stored there wouldn't be secret.
+- The **404** and **Shut Down** pages' effects (the shaking dialog, the blue screen, any key restarting). Their wording is in Site Settings.
+- The **One For All map**, which has its own Studio section and guide.
 
 ## Icons
 
